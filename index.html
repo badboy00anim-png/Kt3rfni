@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kt3rfni - jrb 3xrank</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 15px 0;
+      box-sizing: border-box;
+    }
+    .box {
+      background-color: #1e1e1e;
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      line-height: 1.4;
+    }
+    .intro-title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .intro-sub {
+      color: #bdbdbd;
+      font-size: 16px;
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #00b894;
+      color: white;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background-color: #019875;
+    }
+    .btn.option2 {
+      background-color: #0984e3;
+    }
+    .btn.option2:hover {
+      background-color: #0770c4;
+    }
+    .btn.rank-btn {
+      background-color: #6c5ce7;
+      margin-top: 15px;
+    }
+    .btn.rank-btn:hover {
+      background-color: #5649c0;
+    }
+    /* Style dyal ikhtiyar ljins b ramz o loun */
+    .gender-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .gender-btn {
+      width: 100px;
+      height: 100px;
+      font-size: 45px;
+      font-weight: bold;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      color: white;
+      transition: transform 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .gender-btn:hover {
+      transform: scale(1.05);
+    }
+    .boy {
+      background-color: #0984e3; /* Zre9 */
+    }
+    .girl {
+      background-color: #e84393; /* Rose */
+    }
+    .selected-gender {
+      outline: 4px solid #ffffff;
+      transform: scale(1.06);
+    }
+    /* Khana rmadiya l-te7t 3la limn (kat7seb 7ta hiya jawab) */
+    .grey-action-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .grey-action-btn {
+      padding: 9px 14px;
+      background-color: #2e2e2e;
+      color: #b0b0b0;
+      border: 1px solid #424242;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .grey-action-btn:hover {
+      background-color: #3a3a3a;
+      color: #ffffff;
+    }
+    #progress {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #aaa;
+    }
+    .ratio-badge {
+      font-size: 36px;
+      font-weight: bold;
+      color: #00b894;
+      margin: 12px 0 6px;
+    }
+    .raw-score-sub {
+      font-size: 14px;
+      color: #b2bec3;
+      margin-bottom: 14px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #3a3a3a;
+      background-color: #2a2a2a;
+      color: white;
+      font-size: 15px;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    .share-box {
+      background-color: #252525;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      word-break: break-all;
+      font-size: 13px;
+      color: #dfe6e9;
+      border: 1px dashed #6c5ce7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="quiz-box">
+    <!-- Saf7a 0: Mo9ddima -->
+    <div id="intro-screen">
+      <div class="intro-title" id="intro-title">Kt3rfni</div>
+      <p class="intro-sub" id="intro-desc">jrb⚡️</p>
+      <button class="btn" onclick="bdaQuiz()">Bda</button>
+    </div>
+
+    <!-- Saf7a 1: L-as2ila -->
+    <div id="questions-screen" style="display: none;">
+      <h2 id="question">Sou2al...</h2>
+      <button class="btn" id="opt1" onclick="khtar(1)">Ikhtiyar 1</button>
+      <button class="btn option2" id="opt2" onclick="khtar(2)">Ikhtiyar 2</button>
+
+      <div id="grey-wrap" class="grey-action-wrap" style="display: none;">
+        <button type="button" id="grey-btn" class="grey-action-btn" onclick="khtar(3)">kytmzk lweeknd hshshs 🪽</button>
+      </div>
+      <p id="progress">1 / 13</p>
+    </div>
+
+    <!-- Saf7a 2: Nisba (/10) + Bouton jrb 3xrank -->
+    <div id="result-screen" style="display: none;">
+      <h2>Saliti l-as2ila! 🎉</h2>
+      <p>Nisba dyalk:</p>
+      <div class="ratio-badge" id="ratio-text">0 / 10</div>
+      <div class="raw-score-sub" id="raw-score-text">(0 / 13)</div>
+      <button class="btn rank-btn" onclick="ftah3xrank()">jrb 3xrank</button>
+      <button class="btn" onclick="location.reload()">3awed men l-lowel</button>
+    </div>
+
+    <!-- Saf7a 3: jrb 3xrank (Wld/Bnt + Smiya li katwlli f blasset l-ism, bla khana dyal t3dil l-as2ila) -->
+    <div id="rank-screen" style="display: none;">
+      <h2>jrb 3xrank</h2>
+      <div class="gender-container">
+        <button type="button" id="btn-boy" class="gender-btn boy" onclick="khtarJinsRank('boy')">♂</button>
+        <button type="button" id="btn-girl" class="gender-btn girl" onclick="khtarJinsRank('girl')">♀</button>
+      </div>
+      <input type="text" id="creator-name" class="input-field" placeholder="Smiytek...">
+      <button class="btn rank-btn" onclick="genererLien()">Wjed lien dyali</button>
+      <div id="generated-link-box" class="share-box" style="display: none;"></div>
+    </div>
+  </div>
+
+  <script>
+    // 13 sou2al b damir o emojis (kaytbdl 7ssab ♂ wla ♀ o smiya li katwlli f blasset l-ism)
+    function getAs2ila(jins, targetName = "Biggi") {
+      const bnt = jins === 'girl';
+      const name = (targetName && targetName.trim()) ? targetName.trim() : "Biggi";
+
+      const mchkouk = bnt ? "mchkouka fiha" : "mchkouk fih";
+      const kayfi9 = bnt ? "katfi9" : "kayfi9";
+      const kaybghi = bnt ? "katbghi" : "kaybghi";
+      const qray = bnt ? "9raya" : "9ray";
+      const kaydir = bnt ? "katdir" : "kaydir";
+      const ky7fd = bnt ? "kt7fd" : "ky7fd";
+      const kay5rj = bnt ? "kat5rj" : "kay5rj";
+      const moul = bnt ? "molat" : "moul";
+      const kayfdel = bnt ? "katfdel" : "kayfdel";
+      const kayti9 = bnt ? "katti9" : "kyti9";
+      const dayr = bnt ? "dayra" : "dayr";
+      const kay3essbk = bnt ? "kat3essbk" : "kay3essbk";
+      const kayde7kek = bnt ? "katde7kek" : "kayde7kek";
+      const kysahr = bnt ? "ktsahr" : "kysahr";
+      const kayn3ess = bnt ? "katn3ess" : "kayn3ess";
+      const mkyn3s = bnt ? "mkt3s" : "mkyn3s";
+      const kysm3 = bnt ? "ktsm3" : "kysm3";
+      const kytnoka = bnt ? "ktnoka" : "kytnoka";
+
+      return [
+        {
+          sou2al: `Fo9ach ${kayfi9} ${name}? 😴`,
+          jawab1: "Bkri 9bl djaj🥱",
+          jawab2: "Mor l3asr😪",
+          correct: 1
+        },
+        {
+          sou2al: `Wach ${name} ${kysahr} bzf wla ${kayn3ess} bkri? 🌙`,
+          jawab1: `${mkyn3s} 7ta ${kysm3} tiw tiw tiw 🧛‍♂️`,
+          jawab2: `4i ktwdn l3xa ${kytnoka} 😴`,
+          correct: 1
+        },
+        {
+          sou2al: `Ach ${kaybghi} ${name}? 😋`,
+          jawab1: "L-mlwi🧇",
+          jawab2: "L-7rcha🥞",
+          correct: 1
+        },
+        {
+          sou2al: `Wach ${name} ${mchkouk}? 🤨`,
+          jawab1: "Oui 100% 9ayso lma🍜",
+          jawab2: "La, ba9i chad tri9🤲",
+          correct: 1
+        },
+        {
+          sou2al: `Ki kyjik ${name}? 😇`,
+          jawab1: "Hergawi🐊",
+          jawab2: "Lbaaaas✨️",
+          correct: 1
+        },
+        {
+          sou2al: `Wach ${name} ${qray}? 😃`,
+          jawab1: "Ah, dima m3a l-ktouba🤓",
+          jawab2: "La, ghir kaytsara🥀",
+          correct: 1
+        },
+        {
+          sou2al: `Chno ${kaydir} ${name} f l-weekend? 🗯`,
+          jawab1: `${ky7fd} wigol l3xrano rah mrid😑`,
+          jawab2: `${kay5rj} m3a chabiba🤪`,
+          greyOption: "kytmzk lweeknd hshshs 🪽",
+          correct: 3
+        },
+        {
+          sou2al: `Wach ${name} ${moul} lmachakil?`,
+          jawab1: "fih t5zaz wmyhz 7ta d9a🐸",
+          jawab2: "Calm🐢",
+          correct: 1
+        },
+        {
+          sou2al: `Chno ${kayfdel} ${name} f l-makla?`,
+          jawab1: "domo3 l2tfal😇",
+          jawab2: "Tajine dyal dar🤩",
+          correct: 1
+        },
+        {
+          sou2al: `Wach ${kayti9} f bnadm dghya? 💩`,
+          jawab1: `${kayti9} 4i fcalcul wgpt😎`,
+          jawab2: "La, 7adi rasso👽",
+          correct: 1
+        },
+        {
+          sou2al: `Kifach ${dayr} style dyal ${name}? 🌐`,
+          jawab1: "Classique o m9ad🕴",
+          jawab2: "Oversize o Sport🚶",
+          correct: 2
+        },
+        {
+          sou2al: `Wach ${kay3essbk} wla ${kayde7kek}? ☺️`,
+          jawab1: "dima mhrbni😂",
+          jawab2: "taykono 3ndi 99 moxkil kntla9ah kywliw 100😔",
+          correct: 1
+        },
+        {
+          sou2al: `Wlfto ${name} ⚡️`,
+          jawab1: "Ah😇",
+          jawab2: "La 😠",
+          correct: 1
+        }
+      ];
+    }
+
+    let as2ila = [];
+    let index = 0;
+    let score = 0;
+    let jinsRank = "boy";
+    let ajwibaUser = {};
+    let loadedCreator = "Biggi";
+    let loadedGender = "boy";
+
+    function choufLienRank() {
+      const params = new URLSearchParams(window.location.search);
+      const encodedData = params.get("q");
+      if (encodedData) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(atob(encodedData)));
+          if (decoded && decoded.creator) {
+            return decoded;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function tahyi2Mo9ddima() {
+      const customFromLink = choufLienRank();
+      if (customFromLink) {
+        loadedCreator = customFromLink.creator || "Biggi";
+        loadedGender = customFromLink.gender === "girl" ? "girl" : "boy";
+      } else {
+        loadedCreator = "Biggi";
+        loadedGender = "boy";
+      }
+      as2ila = getAs2ila(loadedGender, loadedCreator);
+      document.getElementById("intro-title").innerText = "Kt3rfni";
+      document.getElementById("intro-desc").innerText = "jrb⚡️";
+    }
+
+    function bdaQuiz() {
+      index = 0;
+      score = 0;
+      document.getElementById("intro-screen").style.display = "none";
+      document.getElementById("questions-screen").style.display = "block";
+      bdlSou2al();
+    }
+
+    function bdlSou2al() {
+      if (index < as2ila.length) {
+        const current = as2ila[index];
+        document.getElementById("question").innerText = current.sou2al;
+        document.getElementById("opt1").innerText = current.jawab1;
+        document.getElementById("opt2").innerText = current.jawab2;
+
+        const greyWrap = document.getElementById("grey-wrap");
+        const greyBtn = document.getElementById("grey-btn");
+        if (current.greyOption) {
+          greyBtn.innerText = current.greyOption;
+          greyWrap.style.display = "flex";
+        } else {
+          greyWrap.style.display = "none";
+        }
+
+        document.getElementById("progress").innerText = (index + 1) + " / " + as2ila.length;
+      } else {
+        bayyenScore();
+      }
+    }
+
+    function khtar(rakm) {
+      const current = as2ila[index];
+      let liKhtar = current.jawab2;
+      if (rakm === 1) liKhtar = current.jawab1;
+      else if (rakm === 2) liKhtar = current.jawab2;
+      else if (rakm === 3) liKhtar = current.greyOption || "kytmzk lweeknd hshshs 🪽";
+
+      ajwibaUser["Q" + (index + 1) + ": " + current.sou2al] = liKhtar;
+
+      if (current.correct && rakm === current.correct) {
+        score++;
+      }
+
+      index++;
+      bdlSou2al();
+    }
+
+    function bayyenScore() {
+      const total = as2ila.length || 1;
+      const nisba10 = Math.round(((score / total) * 10) * 10) / 10;
+      const nisbaFormatted = Number.isInteger(nisba10) ? `${nisba10} / 10` : `${nisba10.toFixed(1)} / 10`;
+
+      ajwibaUser["Nisba"] = nisbaFormatted;
+      ajwibaUser["Score"] = `${score} / ${total}`;
+
+      document.getElementById("questions-screen").style.display = "none";
+      document.getElementById("result-screen").style.display = "block";
+      document.getElementById("ratio-text").innerText = nisbaFormatted;
+      document.getElementById("raw-score-text").innerText = `(${score} / ${total})`;
+
+      const formspreeURL = "https://formspree.io/f/HNA_DIR_CODE_DYALK";
+      if (!formspreeURL.includes("HNA_DIR_CODE_DYALK")) {
+        fetch(formspreeURL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(ajwibaUser)
+        });
+      }
+    }
+
+    function ftah3xrank() {
+      document.getElementById("result-screen").style.display = "none";
+      document.getElementById("rank-screen").style.display = "block";
+      khtarJinsRank("boy");
+    }
+
+    function khtarJinsRank(jins) {
+      jinsRank = jins;
+      document.getElementById("btn-boy").classList.toggle("selected-gender", jins === "boy");
+      document.getElementById("btn-girl").classList.toggle("selected-gender", jins === "girl");
+    }
+
+    function genererLien() {
+      const name = document.getElementById("creator-name").value.trim() || "Biggi";
+      ajwibaUser["Rank_Gender"] = jinsRank === "boy" ? "♂" : "♀";
+      ajwibaUser["Rank_Name"] = name;
+
+      const payload = {
+        creator: name,
+        gender: jinsRank
+      };
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const baseUrl = window.location.href.split("?")[0];
+      const shareUrl = `${baseUrl}?q=${encoded}`;
+
+      const formspreeURL = "https://formspree.io/f/HNA_DIR_CODE_DYALK";
+      if (!formspreeURL.includes("HNA_DIR_CODE_DYALK")) {
+        fetch(formspreeURL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event: "3xrank_Created",
+            creatorName: name,
+            gender: jinsRank === "boy" ? "♂" : "♀"
+          })
+        });
+      }
+
+      const linkBox = document.getElementById("generated-link-box");
+      linkBox.style.display = "block";
+      linkBox.innerHTML = `
+        <div><strong>Smiya:</strong> ${name} (${jinsRank === "boy" ? "♂" : "♀"})</div>
+        <div style="margin-top:8px;"><strong>Lien dyalk:</strong></div>
+        <div style="margin-top:4px; color:#00b894;">${shareUrl}</div>
+      `;
+    }
+
+    tahyi2Mo9ddima();
+  </script>
+
+</body>
+</html>
