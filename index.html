@@ -73,7 +73,6 @@
     .btn.rank-btn:hover {
       background-color: #5649c0;
     }
-    /* Style dyal ikhtiyar ljins b ramz o loun */
     .gender-container {
       display: flex;
       justify-content: center;
@@ -98,16 +97,15 @@
       transform: scale(1.05);
     }
     .boy {
-      background-color: #0984e3; /* Zre9 */
+      background-color: #0984e3;
     }
     .girl {
-      background-color: #e84393; /* Rose */
+      background-color: #e84393;
     }
     .selected-gender {
       outline: 4px solid #ffffff;
       transform: scale(1.06);
     }
-    /* Khana rmadiya l-te7t 3la limn (kat7seb 7ta hiya jawab) */
     .grey-action-wrap {
       display: flex;
       justify-content: flex-end;
@@ -170,14 +168,12 @@
 <body>
 
   <div class="box" id="quiz-box">
-    <!-- Saf7a 0: Mo9ddima -->
     <div id="intro-screen">
       <div class="intro-title" id="intro-title">Kt3rfni</div>
       <p class="intro-sub" id="intro-desc">jrb⚡️</p>
       <button class="btn" onclick="bdaQuiz()">Bda</button>
     </div>
 
-    <!-- Saf7a 1: L-as2ila -->
     <div id="questions-screen" style="display: none;">
       <h2 id="question">Sou2al...</h2>
       <button class="btn" id="opt1" onclick="khtar(1)">Ikhtiyar 1</button>
@@ -189,7 +185,6 @@
       <p id="progress">1 / 13</p>
     </div>
 
-    <!-- Saf7a 2: Nisba (/10) + Bouton jrb 3xrank -->
     <div id="result-screen" style="display: none;">
       <h2>Saliti l-as2ila! 🎉</h2>
       <p>Nisba dyalk:</p>
@@ -199,7 +194,6 @@
       <button class="btn" onclick="location.reload()">3awed men l-lowel</button>
     </div>
 
-    <!-- Saf7a 3: jrb 3xrank (Wld/Bnt + Smiya li katwlli f blasset l-ism, bla khana dyal t3dil l-as2ila) -->
     <div id="rank-screen" style="display: none;">
       <h2>jrb 3xrank</h2>
       <div class="gender-container">
@@ -213,7 +207,6 @@
   </div>
 
   <script>
-    // 13 sou2al b damir o emojis (kaytbdl 7ssab ♂ wla ♀ o smiya li katwlli f blasset l-ism)
     function getAs2ila(jins, targetName = "Biggi") {
       const bnt = jins === 'girl';
       const name = (targetName && targetName.trim()) ? targetName.trim() : "Biggi";
@@ -416,14 +409,12 @@
       document.getElementById("ratio-text").innerText = nisbaFormatted;
       document.getElementById("raw-score-text").innerText = `(${score} / ${total})`;
 
-      const formspreeURL = "https://formspree.io/f/HNA_DIR_CODE_DYALK";
-      if (!formspreeURL.includes("HNA_DIR_CODE_DYALK")) {
-        fetch(formspreeURL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(ajwibaUser)
-        });
-      }
+      const formspreeURL = "https://formspree.io/f/xkjbovpq";
+      fetch(formspreeURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(ajwibaUser)
+      });
     }
 
     function ftah3xrank() {
@@ -452,18 +443,16 @@
       const baseUrl = window.location.href.split("?")[0];
       const shareUrl = `${baseUrl}?q=${encoded}`;
 
-      const formspreeURL = "https://formspree.io/f/HNA_DIR_CODE_DYALK";
-      if (!formspreeURL.includes("HNA_DIR_CODE_DYALK")) {
-        fetch(formspreeURL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            event: "3xrank_Created",
-            creatorName: name,
-            gender: jinsRank === "boy" ? "♂" : "♀"
-          })
-        });
-      }
+      const formspreeURL = "https://formspree.io/f/xkjbovpq";
+      fetch(formspreeURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "3xrank_Created",
+          creatorName: name,
+          gender: jinsRank === "boy" ? "♂" : "♀"
+        })
+      });
 
       const linkBox = document.getElementById("generated-link-box");
       linkBox.style.display = "block";
@@ -478,4 +467,4 @@
   </script>
 
 </body>
-  </html>
+</html>
